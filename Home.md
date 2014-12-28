@@ -21,8 +21,7 @@ Optimal wäre natürlich ein Zugang zur Primärquelle der Daten in den PDFs (au�
 öffentlicher Sparql-Zugang: http://pcai003.informatik.uni-leipzig.de:8892/sparql
 
 Beispielanfrage:
-
-    SELECT ?label ?lv ?modul ?kurs ?unit ?sgsemester ?start ?end ?location
+    SELECT DISTINCT ?label ?lv ?modul ?start ?end ?location
     WHERE
     {
       ?lv rdf:type od:LV .
@@ -38,5 +37,4 @@ Beispielanfrage:
       FILTER regex(str(?lv), "http://od.fmi.uni-leipzig.de/s15/")
     }
 Komischerweise ist das Präfix "ods:" nicht automatisch aktiv, deswegen ist die URI zu _Inf.Master_ noch ausgeschrieben.  
-Diese Anfrage liefert einige Duplikate zurück (vermutlich wegen mehrerer Pfade über sgsemester). Keine Ahnung, ob man die noch in der Anfrage oder erst hinterher filtern kann.
-Wir werden vermutlich sowieso einige Duplikate in unsere Datenbank aufnehmen, denn wir müssen manche Lehrveranstaltungen mehreren Modulen zuordnen. (In der LV-Tabelle wäre dann das Paar (Modulnummer, Lehrveranstaltung) unique.)
+Duplikate werden durch das keyword REDUCED herausgefiltert. Wir werden vermutlich sowieso einige Duplikate in unsere Datenbank aufnehmen, denn wir müssen manche Lehrveranstaltungen mehreren Modulen zuordnen. (In der LV-Tabelle wäre dann das Paar (Modulnummer, Lehrveranstaltung) unique.)
