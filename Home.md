@@ -21,6 +21,7 @@ Optimal wäre natürlich ein Zugang zur Primärquelle der Daten in den PDFs (au�
 öffentlicher Sparql-Zugang: http://pcai003.informatik.uni-leipzig.de:8892/sparql
 
 Beispielanfrage:
+
     SELECT DISTINCT ?label ?lv ?modul ?start ?end ?location
     WHERE
     {
