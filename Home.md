@@ -38,5 +38,5 @@ Beispielanfrage:
       FILTER regex(str(?lv), "http://od.fmi.uni-leipzig.de/s15/")
     }
 Komischerweise ist das Präfix "ods:" nicht automatisch aktiv, deswegen ist die URI zu _Inf.Master_ noch ausgeschrieben.  
-Duplikate werden durch das keyword REDUCED herausgefiltert.
+Duplikate werden durch das keyword DISTINCT herausgefiltert.
 Lehrveranstaltungen sind mehrfach vorhanden, wenn sie in mehreren Modulen enthalten sind. (In der LV-Tabelle wäre dann das Paar (Modulnummer, Lehrveranstaltung) unique.)
